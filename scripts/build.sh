@@ -97,6 +97,12 @@ ${CROSS_PREFIX}gcc -O3 -shared -fPIC \
 # Copy files to dist (use cat to avoid ExtFS deallocation issues with Docker)
 echo "Packaging..."
 cat src/module.json > dist/sf2/module.json
+# Licence texts. dsp.so statically links FluidLite (LGPL-2.1-or-later, a fork
+# of FluidSynth); LGPL requires the licence text and notice to travel with
+# the binary. Unconditional: a missing file must fail the build.
+mkdir -p dist/sf2/licenses
+cat LICENSE > dist/sf2/LICENSE
+cat "$FLUIDLITE_DIR/LICENSE" > dist/sf2/licenses/FluidLite-NOTICE.txt
 cat src/ui.js > dist/sf2/ui.js
 cat build/dsp.so > dist/sf2/dsp.so
 [ -f src/help.json ] && cat src/help.json > dist/sf2/help.json
